@@ -71,6 +71,21 @@ def main() -> None:
                     }
                 )
     data["furthest"] = sorted(rows, key=lambda r: r["reached"])[:12]
+    # Staples still below 80% that grew fastest over the last ten years.
+    rising = []
+    for country, item in data["countries"].items():
+        for crop in STAPLES:
+            entry = item["crops"].get(crop, {})
+            if "trend_pct" in entry and (entry["years_to_80"] or 0) > 0:
+                rising.append(
+                    {
+                        "country": country,
+                        "crop": crop,
+                        "pace": entry["trend_pct"],
+                        "years_to_80": entry["years_to_80"],
+                    }
+                )
+    data["fastest"] = sorted(rising, key=lambda r: -r["pace"])[:7]
     (ROOT / "docs" / "data.json").write_text(json.dumps(data, separators=(",", ":")) + "\n")
     print(len(data["countries"]), "countries,", len(ahead), "forecasts,", data["furthest"][:3])
 
