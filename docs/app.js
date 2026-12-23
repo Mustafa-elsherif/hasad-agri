@@ -119,6 +119,18 @@
     }));
   }
 
+  function fastest() {
+    $("fast").replaceChildren(...data.fastest.map((r) => {
+      const li = el("li"), b = el("button");
+      b.type = "button";
+      b.append(el("span", `${r.country}, ${r.crop}`), el("em", "+" + r.pace.toFixed(1) + "%"));
+      b.title = `80% of attainable in about ${r.years_to_80} years at this pace`;
+      b.addEventListener("click", () => { country = r.country; crop = r.crop; $("country-pick").value = country; show(); });
+      li.append(b);
+      return li;
+    }));
+  }
+
   function facts() {
     const m = results.test.models, ours = m["Boosted trees"], flat = m["No change"];
     const items = [
@@ -161,6 +173,7 @@
       pick.value = country;
       pick.addEventListener("change", () => { country = pick.value; show(); });
       rank();
+      fastest();
       facts();
       show();
       window.addEventListener("hashchange", () => { fromAddress(); pick.value = country; show(); });
