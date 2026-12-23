@@ -41,7 +41,7 @@ jobs:
           python-version: "3.13"
       - run: pip install .
       - name: Download the pinned data and repeat the backtest
-        run: python scripts/evaluate.py > /dev/null && git diff --exit-code docs/results.json
+        run: python scripts/evaluate.py > /dev/null && python scripts/compare_results.py
 
   page:
     runs-on: ubuntu-latest
