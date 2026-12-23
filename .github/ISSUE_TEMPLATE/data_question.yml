@@ -1,0 +1,11 @@
+name: A number looks wrong
+description: A yield, gap or forecast that does not match what you know
+labels: [data]
+body:
+  - type: input
+    id: where
+    attributes: { label: Country, crop and year }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: What you expected, and the source }
