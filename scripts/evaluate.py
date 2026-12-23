@@ -10,6 +10,7 @@ import numpy as np
 from hasad import forecast
 from hasad.check import against_wheat
 from hasad.data import GROUPS, fetch, read_single, read_yields
+from hasad.inputs import growth_pairs, summary
 
 ROOT = Path(__file__).resolve().parent.parent
 TRAIN, VALID, TEST = range(1970, 2004), range(2004, 2009), range(2009, 2014)
@@ -74,6 +75,14 @@ def main() -> None:
             "no_change_pct_error": round(float(base.mean()), 4),
         }
     report["test"]["by_crop"] = by_crop
+    # Coverage of the range, crop by crop: a range that holds overall can fail for one crop.
+    for crop, item in by_crop.items():
+        mask = crops == crop
+        item["inside_range"] = round(float(inside[mask].mean()), 3)
+    report["fertilizer_and_yield_2002_2014"] = {
+        crop: summary(growth_pairs(countries, fertilizer, crop, 2002, 2014))
+        for crop in ("wheat", "maize", "rice")
+    }
     (ROOT / "docs" / "results.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=1))
 
