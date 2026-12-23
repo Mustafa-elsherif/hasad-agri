@@ -46,3 +46,10 @@ def test_suggests_a_close_name(path, capsys):
 def test_furthest(path, capsys):
     assert main(["--data", path, "furthest", "--top", "0"]) == 0
     assert "A, rice" in capsys.readouterr().out
+
+
+def test_csv_export(path, capsys):
+    assert main(["--data", path, "csv", "Egypt"]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0].startswith("crop,year") and lines[-1] == "wheat,2018,6.65,6.65,True"
+    assert main(["--data", path, "csv", "Atlantis"]) == 1
