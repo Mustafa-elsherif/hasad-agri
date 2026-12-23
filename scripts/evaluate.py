@@ -24,18 +24,23 @@ def scores(predicted: np.ndarray, actual: np.ndarray, groups: list[str]) -> dict
     sums, counts = np.bincount(index, pct), np.bincount(index)
     picks = rng.integers(0, len(sums), (2000, len(sums)))
     low, high = np.percentile(sums[picks].sum(1) / counts[picks].sum(1), [2.5, 97.5])
-    return {"mean_abs_error_t_per_ha": round(float(error.mean()), 3),
-            "median_pct_error": round(float(np.median(pct)), 4),
-            "mean_pct_error": round(float(pct.mean()), 4),
-            "mean_pct_error_ci95": [round(float(low), 4), round(float(high), 4)]}  # fmt: skip
+    return {
+        "mean_abs_error_t_per_ha": round(float(error.mean()), 3),
+        "median_pct_error": round(float(np.median(pct)), 4),
+        "mean_pct_error": round(float(pct.mean()), 4),
+        "mean_pct_error_ci95": [round(float(low), 4), round(float(high), 4)],
+    }
 
 
 def main() -> None:
     paths = fetch(ROOT / "data")
     points = read_yields(paths["yields"])
     fertilizer = read_single(paths["fertilizer"])
-    report: dict = {"points": len(points), "capped_points": sum(p.capped for p in points),
-                    "wheat_check": against_wheat(points, read_single(paths["wheat"]))}  # fmt: skip
+    report: dict = {
+        "points": len(points),
+        "capped_points": sum(p.capped for p in points),
+        "wheat_check": against_wheat(points, read_single(paths["wheat"])),
+    }
     countries = [p for p in points if p.country not in GROUPS]
     train, valid, test = (forecast.build(countries, fertilizer, r) for r in (TRAIN, VALID, TEST))
     fitted = forecast.fit(train)
@@ -44,22 +49,30 @@ def main() -> None:
     groups = [k[0] for k, ok in zip(test.keys, known_t, strict=True) if ok]
     actual = test.target[known_t]
     candidates = {**forecast.baselines(test), "Boosted trees": forecast.predict(fitted, test)}
-    report["test"] = {"origins": f"{TEST.start} to {TEST.stop - 1}",
-                      "forecasts": int(known_t.sum()), "countries": len(set(groups)),
-                      "models": {n: scores(p[known_t], actual, groups)
-                                 for n, p in candidates.items()}}  # fmt: skip
+    report["test"] = {
+        "origins": f"{TEST.start} to {TEST.stop - 1}",
+        "forecasts": int(known_t.sum()),
+        "countries": len(set(groups)),
+        "models": {n: scores(p[known_t], actual, groups) for n, p in candidates.items()},
+    }
     best = candidates["Boosted trees"][known_t]
     inside = np.abs(np.log(actual / best)) <= width
-    report["test"]["interval"] = {"target": 0.8, "log_half_width": round(width, 4),
-                                  "covered": round(float(inside.mean()), 4)}  # fmt: skip
+    report["test"]["interval"] = {
+        "target": 0.8,
+        "log_half_width": round(width, 4),
+        "covered": round(float(inside.mean()), 4),
+    }
     by_crop = {}
     crops = np.array([k[1] for k, ok in zip(test.keys, known_t, strict=True) if ok])
     for crop in sorted(set(crops)):
         mask = crops == crop
         base = np.abs(test.start[known_t][mask] - actual[mask]) / actual[mask]
         mine = np.abs(best[mask] - actual[mask]) / actual[mask]
-        by_crop[crop] = {"forecasts": int(mask.sum()), "model_pct_error": round(float(mine.mean()), 4),
-                         "no_change_pct_error": round(float(base.mean()), 4)}  # fmt: skip
+        by_crop[crop] = {
+            "forecasts": int(mask.sum()),
+            "model_pct_error": round(float(mine.mean()), 4),
+            "no_change_pct_error": round(float(base.mean()), 4),
+        }
     report["test"]["by_crop"] = by_crop
     (ROOT / "docs" / "results.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=1))

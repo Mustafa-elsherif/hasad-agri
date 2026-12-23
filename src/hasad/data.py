@@ -20,16 +20,38 @@ from pathlib import Path
 COMMIT = "6155d4ca1ea14ef30e753010a25521eeb416e8a2"
 BASE = f"https://raw.githubusercontent.com/owid/owid-datasets/{COMMIT}/datasets/"
 FILES = {
-    "yields": ("Attainable yields (Mueller et al. 2012)",
-               "a0bb096b21922328ee0992e078600fb1c31e95ef3676afe8be3efad2406d2ef9"),
-    "fertilizer": ("Fertilizer use per hectare of land -FAO & Federico",
-                   "ca1ce15795afcfc6c7e12e323dbeaee3fe17b6c73f95434ae2f247a4bd5c6525"),
-    "wheat": ("Long-term wheat yields - FAO (2017) & Bayliss-Smith (1984)",
-              "c3b1a87c4a71d3c7b21de9e92134a5f0aa004bacb3a37f9e6214e9e031ceca8b"),
-}  # fmt: skip
-CROPS = ("barley", "cassava", "cotton", "groundnut", "maize", "millet", "oilpalm", "potato",
-         "rapeseed", "rice", "rye", "sorghum", "soybean", "sugarbeet", "sugarcane", "sunflower",
-         "wheat")  # fmt: skip
+    "yields": (
+        "Attainable yields (Mueller et al. 2012)",
+        "a0bb096b21922328ee0992e078600fb1c31e95ef3676afe8be3efad2406d2ef9",
+    ),
+    "fertilizer": (
+        "Fertilizer use per hectare of land -FAO & Federico",
+        "ca1ce15795afcfc6c7e12e323dbeaee3fe17b6c73f95434ae2f247a4bd5c6525",
+    ),
+    "wheat": (
+        "Long-term wheat yields - FAO (2017) & Bayliss-Smith (1984)",
+        "c3b1a87c4a71d3c7b21de9e92134a5f0aa004bacb3a37f9e6214e9e031ceca8b",
+    ),
+}
+CROPS = (
+    "barley",
+    "cassava",
+    "cotton",
+    "groundnut",
+    "maize",
+    "millet",
+    "oilpalm",
+    "potato",
+    "rapeseed",
+    "rice",
+    "rye",
+    "sorghum",
+    "soybean",
+    "sugarbeet",
+    "sugarcane",
+    "sunflower",
+    "wheat",
+)
 _GAP_NAME = {"soybean": "soybeans"}
 GROUPS = {"World"}  # Not a country; kept apart from country rankings.
 
@@ -85,8 +107,16 @@ def read_yields(path: Path) -> list[Point]:
                 tonnes = attainable - gap
                 if tonnes <= 0:
                     continue
-                points.append(Point(row["Entity"], crop, int(row["Year"]), round(tonnes, 4),
-                                    attainable, gap == 0))  # fmt: skip
+                points.append(
+                    Point(
+                        row["Entity"],
+                        crop,
+                        int(row["Year"]),
+                        round(tonnes, 4),
+                        attainable,
+                        gap == 0,
+                    )
+                )
     return points
 
 

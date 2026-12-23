@@ -12,8 +12,17 @@ from .data import CROPS, Point
 
 HORIZON = 5
 WINDOW = 10
-FEATURES = ("crop", "log_yield", "recent_mean_ratio", "trend_per_year", "volatility",
-            "gap_share", "capped_share", "log_fertilizer", "years_of_history")  # fmt: skip
+FEATURES = (
+    "crop",
+    "log_yield",
+    "recent_mean_ratio",
+    "trend_per_year",
+    "volatility",
+    "gap_share",
+    "capped_share",
+    "log_fertilizer",
+    "years_of_history",
+)
 
 
 @dataclass(frozen=True)
@@ -40,8 +49,9 @@ def _fertilizer(table: dict[tuple[str, int], float], country: str, year: int) ->
     return float("nan")
 
 
-def build(points: list[Point], fertilizer: dict[tuple[str, int], float],
-          origins: range) -> Examples:  # fmt: skip
+def build(
+    points: list[Point], fertilizer: dict[tuple[str, int], float], origins: range
+) -> Examples:
     keys, rows, start, target, trend = [], [], [], [], []
     for (country, crop), years in series(points).items():
         first = min(years)
@@ -53,17 +63,23 @@ def build(points: list[Point], fertilizer: dict[tuple[str, int], float],
             slope = float(np.polyfit(np.arange(WINDOW), values, 1)[0])
             later = years.get(t + HORIZON)
             keys.append((country, crop, t))
-            rows.append([
-                CROPS.index(crop), values[-1], float(np.mean(values[-3:]) - values[-1]), slope,
-                float(np.std(np.diff(values))), 1 - window[-1].tonnes / window[-1].attainable,
-                float(np.mean([w.capped for w in window])), _fertilizer(fertilizer, country, t),
-                t - first,
-            ])  # fmt: skip
+            rows.append(
+                [
+                    CROPS.index(crop),
+                    values[-1],
+                    float(np.mean(values[-3:]) - values[-1]),
+                    slope,
+                    float(np.std(np.diff(values))),
+                    1 - window[-1].tonnes / window[-1].attainable,
+                    float(np.mean([w.capped for w in window])),
+                    _fertilizer(fertilizer, country, t),
+                    t - first,
+                ]
+            )
             start.append(window[-1].tonnes)
             target.append(later.tonnes if later and not later.capped else np.nan)
             trend.append(slope)
-    return Examples(keys, np.array(rows, float), np.array(start), np.array(target),
-                    np.array(trend))  # fmt: skip
+    return Examples(keys, np.array(rows, float), np.array(start), np.array(target), np.array(trend))
 
 
 def baselines(examples: Examples) -> dict[str, np.ndarray]:
@@ -79,9 +95,15 @@ def baselines(examples: Examples) -> dict[str, np.ndarray]:
 def model(seed: int = 7) -> HistGradientBoostingRegressor:
     """Predicts the log ratio of the future yield to today's."""
     return HistGradientBoostingRegressor(
-        loss="absolute_error", max_iter=400, learning_rate=0.04, max_leaf_nodes=20,
-        min_samples_leaf=30, l2_regularization=1.0, categorical_features=[0], random_state=seed,
-    )  # fmt: skip
+        loss="absolute_error",
+        max_iter=400,
+        learning_rate=0.04,
+        max_leaf_nodes=20,
+        min_samples_leaf=30,
+        l2_regularization=1.0,
+        categorical_features=[0],
+        random_state=seed,
+    )
 
 
 def fit(examples: Examples, seed: int = 7) -> HistGradientBoostingRegressor:

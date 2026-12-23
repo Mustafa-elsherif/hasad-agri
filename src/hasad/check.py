@@ -8,8 +8,11 @@ from .data import Point
 
 
 def against_wheat(points: list[Point], measured: dict[tuple[str, int], float]) -> dict:
-    pairs = [(p.tonnes, measured[(p.country, p.year)]) for p in points
-             if p.crop == "wheat" and not p.capped and (p.country, p.year) in measured]  # fmt: skip
+    pairs = [
+        (p.tonnes, measured[(p.country, p.year)])
+        for p in points
+        if p.crop == "wheat" and not p.capped and (p.country, p.year) in measured
+    ]
     rebuilt, published = np.array(pairs).T
     error = np.abs(rebuilt - published)
     return {

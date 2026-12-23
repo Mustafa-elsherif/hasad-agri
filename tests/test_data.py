@@ -11,9 +11,11 @@ def test_yield_is_attainable_minus_gap(tmp_path):
     path.write_text(HEAD + "\nA,2000,5,0,3,2,0,1\nA,2001,5,0,3,0,,1\n")
     points = read_yields(path)
     assert sorted((p.crop, p.year, p.tonnes, p.capped) for p in points) == [
-        ("soybean", 2000, 2.0, False), ("soybean", 2001, 2.0, False),
-        ("wheat", 2000, 3.0, False), ("wheat", 2001, 5.0, True),
-    ]  # fmt: skip
+        ("soybean", 2000, 2.0, False),
+        ("soybean", 2001, 2.0, False),
+        ("wheat", 2000, 3.0, False),
+        ("wheat", 2001, 5.0, True),
+    ]
 
 
 def test_bad_values_are_skipped(tmp_path):
