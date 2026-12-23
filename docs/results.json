@@ -1,0 +1,145 @@
+{
+  "points": 67059,
+  "capped_points": 4563,
+  "wheat_check": {
+    "pairs": 4596,
+    "correlation": 0.9963,
+    "mean_absolute_error_t_per_ha": 0.0194,
+    "within_0.05_t": 0.9621
+  },
+  "test": {
+    "origins": "2009 to 2013",
+    "forecasts": 5013,
+    "countries": 131,
+    "models": {
+      "No change": {
+        "mean_abs_error_t_per_ha": 1.105,
+        "median_pct_error": 0.1046,
+        "mean_pct_error": 0.175,
+        "mean_pct_error_ci95": [
+          0.1598,
+          0.1904
+        ]
+      },
+      "Ten-year trend": {
+        "mean_abs_error_t_per_ha": 1.452,
+        "median_pct_error": 0.1327,
+        "mean_pct_error": 0.238,
+        "mean_pct_error_ci95": [
+          0.2144,
+          0.2627
+        ]
+      },
+      "Half the trend": {
+        "mean_abs_error_t_per_ha": 1.155,
+        "median_pct_error": 0.1078,
+        "mean_pct_error": 0.1914,
+        "mean_pct_error_ci95": [
+          0.1736,
+          0.21
+        ]
+      },
+      "Boosted trees": {
+        "mean_abs_error_t_per_ha": 1.025,
+        "median_pct_error": 0.1017,
+        "mean_pct_error": 0.1765,
+        "mean_pct_error_ci95": [
+          0.1602,
+          0.1937
+        ]
+      }
+    },
+    "interval": {
+      "target": 0.8,
+      "log_half_width": 0.2643,
+      "covered": 0.8097
+    },
+    "by_crop": {
+      "barley": {
+        "forecasts": 318,
+        "model_pct_error": 0.1744,
+        "no_change_pct_error": 0.1945
+      },
+      "cassava": {
+        "forecasts": 246,
+        "model_pct_error": 0.1757,
+        "no_change_pct_error": 0.1742
+      },
+      "cotton": {
+        "forecasts": 260,
+        "model_pct_error": 0.3129,
+        "no_change_pct_error": 0.2919
+      },
+      "groundnut": {
+        "forecasts": 344,
+        "model_pct_error": 0.174,
+        "no_change_pct_error": 0.1748
+      },
+      "maize": {
+        "forecasts": 448,
+        "model_pct_error": 0.1746,
+        "no_change_pct_error": 0.1623
+      },
+      "millet": {
+        "forecasts": 229,
+        "model_pct_error": 0.1717,
+        "no_change_pct_error": 0.1799
+      },
+      "oilpalm": {
+        "forecasts": 155,
+        "model_pct_error": 0.0941,
+        "no_change_pct_error": 0.0813
+      },
+      "potato": {
+        "forecasts": 465,
+        "model_pct_error": 0.1331,
+        "no_change_pct_error": 0.1345
+      },
+      "rapeseed": {
+        "forecasts": 183,
+        "model_pct_error": 0.1623,
+        "no_change_pct_error": 0.1796
+      },
+      "rice": {
+        "forecasts": 406,
+        "model_pct_error": 0.1767,
+        "no_change_pct_error": 0.1689
+      },
+      "rye": {
+        "forecasts": 211,
+        "model_pct_error": 0.1556,
+        "no_change_pct_error": 0.1617
+      },
+      "sorghum": {
+        "forecasts": 320,
+        "model_pct_error": 0.2354,
+        "no_change_pct_error": 0.2191
+      },
+      "soybean": {
+        "forecasts": 343,
+        "model_pct_error": 0.1853,
+        "no_change_pct_error": 0.183
+      },
+      "sugarbeet": {
+        "forecasts": 154,
+        "model_pct_error": 0.1506,
+        "no_change_pct_error": 0.1693
+      },
+      "sugarcane": {
+        "forecasts": 299,
+        "model_pct_error": 0.1262,
+        "no_change_pct_error": 0.1153
+      },
+      "sunflower": {
+        "forecasts": 189,
+        "model_pct_error": 0.1961,
+        "no_change_pct_error": 0.2086
+      },
+      "wheat": {
+        "forecasts": 443,
+        "model_pct_error": 0.1799,
+        "no_change_pct_error": 0.1788
+      }
+    }
+  }
+}
