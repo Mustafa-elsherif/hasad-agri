@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import numpy as np
 
 from hasad import forecast
 from hasad.data import GROUPS, fetch, read_single, read_yields
+from hasad.gap import years_to_reach
 
 ROOT = Path(__file__).resolve().parent.parent
 STAPLES = ("wheat", "maize", "rice")
@@ -31,6 +33,9 @@ def main() -> None:
         (c, crop): (float(m), float(m * np.exp(-width)), float(m * np.exp(width)))
         for (c, crop, _), m in zip(latest.keys, mid, strict=True)
     }
+    trends = {
+        (c, crop): float(s) for (c, crop, _), s in zip(latest.keys, latest.trend, strict=True)
+    }
     data: dict = {"last_year": last, "horizon": forecast.HORIZON, "countries": {}}
     for (country, crop), years in sorted(forecast.series(points).items()):
         first = min(years)
@@ -43,6 +48,9 @@ def main() -> None:
         }
         if (country, crop) in ahead:
             entry["forecast"] = [round(v, 3) for v in ahead[(country, crop)]]
+            trend = trends[(country, crop)]
+            entry["trend_pct"] = round(100 * (math.exp(trend) - 1), 2)
+            entry["years_to_80"] = years_to_reach(values[-1], entry["attainable"], trend)
         fert = [fertilizer.get((country, y)) for y in range(2002, last + 1)]
         data["countries"].setdefault(country, {"crops": {}, "fertilizer": fert})["crops"][crop] = (
             entry
