@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -38,7 +39,11 @@ def walk(a, b, path=""):
 
 
 def main() -> int:
-    committed = json.loads(subprocess.check_output(["git", "show", "HEAD:docs/results.json"]))
+    git = shutil.which("git")
+    if git is None:
+        print("git is needed to read the committed results")
+        return 2
+    committed = json.loads(subprocess.check_output([git, "show", "HEAD:docs/results.json"]))
     fresh = json.loads(pathlib.Path("docs/results.json").read_text(encoding="utf-8"))
     problems = list(walk(committed, fresh))
     for p in problems:
