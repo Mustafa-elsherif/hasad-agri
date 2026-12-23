@@ -39,3 +39,11 @@ Mueller et al. estimated attainable yields for the year 2000, from the best-perf
 - The data ends in 2018. The forecasts for 2023 have not been checked against real yields.
 - Fertilizer data starts in 2002 for most countries, so earlier examples use it rarely.
 - The pace and "years to 80%" assume the last ten years continue, which the test shows is often wrong.
+
+## The range, crop by crop
+
+The range holds overall, but not for every crop. It is too narrow for cotton (71% inside), sorghum (71%) and sunflower (75%), whose yields swing with the weather, and wider than needed for oil palm (94%) and sugarcane (90%). A range per crop would fix this at the cost of fewer validation errors for each.
+
+## Fertilizer and yields
+
+Between 2002 and 2014, countries that raised fertilizer use faster did not raise wheat, maize or rice yields faster in any clear way. The rank correlations are 0.11 for wheat (interval −0.14 to 0.35, 82 countries), −0.06 for maize and 0.13 for rice. This is an association across countries, not an experiment. Fertilizer use is reported for all crops together, and countries that already used much of it had less room to grow.
