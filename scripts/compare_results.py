@@ -7,6 +7,7 @@ numbers must agree closely, not bit for bit. Counts must agree exactly.
 from __future__ import annotations
 
 import json
+import pathlib
 import subprocess
 import sys
 
@@ -26,7 +27,7 @@ def walk(a, b, path=""):
             return
         for i, (x, y) in enumerate(zip(a, b, strict=True)):
             yield from walk(x, y, f"{path}[{i}]")
-    elif isinstance(a, bool) or isinstance(a, int) and isinstance(b, int):
+    elif isinstance(a, bool) or (isinstance(a, int) and isinstance(b, int)):
         if a != b:
             yield f"{path}: {a} != {b}"
     elif isinstance(a, float | int):
@@ -38,7 +39,7 @@ def walk(a, b, path=""):
 
 def main() -> int:
     committed = json.loads(subprocess.check_output(["git", "show", "HEAD:docs/results.json"]))
-    fresh = json.loads(open("docs/results.json", encoding="utf-8").read())
+    fresh = json.loads(pathlib.Path("docs/results.json").read_text(encoding="utf-8"))
     problems = list(walk(committed, fresh))
     for p in problems:
         print(p)
