@@ -129,8 +129,20 @@
     $("facts").replaceChildren(...items.map(([big, text]) => { const li = el("li"); li.append(el("b", big), el("span", text)); return li; }));
   }
 
+  // The address holds the choice, so a view can be shared as a link.
+  function remember() {
+    const hash = "#" + encodeURIComponent(country) + "/" + crop;
+    if (location.hash !== hash) history.replaceState(null, "", hash);
+  }
+
+  function fromAddress() {
+    const [c, k] = decodeURIComponent(location.hash.slice(1)).split("/");
+    if (c && data.countries[c]) { country = c; if (k) crop = k; }
+  }
+
   function show() {
     chips();
+    remember();
     figures();
     pace();
     draw();
@@ -141,6 +153,7 @@
     .then(([d, r]) => {
       data = d;
       results = r;
+      fromAddress();
       const names = Object.keys(data.countries).sort();
       if (!names.includes(country)) country = names[0];
       const pick = $("country-pick");
