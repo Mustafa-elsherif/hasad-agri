@@ -81,6 +81,14 @@
     }
   }
 
+  function pace() {
+    const e = data.countries[country].crops[crop];
+    $("t-pace").textContent = e.trend_pct === undefined ? "–" : (e.trend_pct > 0 ? "+" : "") + e.trend_pct.toFixed(1) + "%";
+    const eta = e.years_to_80;
+    $("t-eta").textContent = e.trend_pct === undefined ? "–" : eta === 0 ? "reached" : eta === null ? "not at this pace" : eta + (eta === 1 ? " year" : " years");
+    $("t-eta-note").textContent = eta > 0 ? "around " + (data.last_year + eta) + ", if the trend holds" : "";
+  }
+
   function fertilizer() {
     const values = data.countries[country].fertilizer, known = values.filter((v) => v !== null);
     const box = $("fert");
@@ -122,6 +130,7 @@
   function show() {
     chips();
     figures();
+    pace();
     draw();
     fertilizer();
   }
