@@ -1,0 +1,60 @@
+# Hasad · حصاد
+
+Forecasts crop yields by country and shows where the gap to attainable yields is closing.
+
+[![ci](https://github.com/Mustafa-elsherif/hasad-agri/actions/workflows/ci.yml/badge.svg)](https://github.com/Mustafa-elsherif/hasad-agri/actions/workflows/ci.yml)
+[![security](https://github.com/Mustafa-elsherif/hasad-agri/actions/workflows/security.yml/badge.svg)](https://github.com/Mustafa-elsherif/hasad-agri/actions/workflows/security.yml)
+[![licence](https://img.shields.io/badge/licence-MIT-f6e27a)](LICENSE)
+
+For 17 crops in 136 countries, Hasad shows how much each harvest yields per hectare, how close that is to what the climate allows with current methods, and where it may be in five years. The largest gaps point to where better seed, water and fertilizer would feed the most people.
+
+![The explorer: rice in India, with its attainable yield and a five-year forecast range](docs/screen.png)
+
+## Results
+
+| | |
+|---|---|
+| Rebuilt yields against FAO's published wheat yields | correlation 0.996 on 4,596 country-years |
+| Five-year forecasts tested | 5,013, in 131 countries, for 2014 to 2018 |
+| Average error | 1.03 t per hectare, against 1.11 t for assuming no change |
+| Real yields inside the 80% range | 81% |
+| Staple furthest from its potential in 2018 | rice in Congo, at 10% |
+
+The model **barely beats the simplest forecast**. Its percentage error equals that of assuming no change, while extending recent trends does clearly worse. The value is in the honest range and the gap analysis, not in precise predictions. Details are in the [evaluation](docs/evaluation.md).
+
+## Run it
+
+```bash
+git clone https://github.com/Mustafa-elsherif/hasad-agri && cd hasad-agri
+pip install .
+hasad show Egypt wheat
+hasad furthest --top 10
+python -m http.server --directory docs 8000     # the explorer
+```
+
+To rebuild everything from the pinned source files:
+
+```bash
+pip install -e ".[dev]"
+python scripts/evaluate.py      # backtest, about 7 seconds
+python scripts/export.py        # forecasts and the page's data
+```
+
+## How it works
+
+| Step | File |
+|---|---|
+| Pinned, checked source files; yields rebuilt from gaps | [`data.py`](src/hasad/data.py) |
+| Check against published wheat yields | [`check.py`](src/hasad/check.py) |
+| Five-year examples, baselines, model and range | [`forecast.py`](src/hasad/forecast.py) |
+| Years to 80% of attainable | [`gap.py`](src/hasad/gap.py) |
+
+See [architecture](docs/architecture.md), [data](docs/DATA.md) and the [model card](docs/model_card.md).
+
+## بالعربية
+
+حصاد يعرض إنتاجية 17 محصولا في 136 دولة بالطن للهكتار، ومدى قربها مما يسمح به المناخ بالطرق الحالية، وتوقعا لخمس سنوات قادمة مع مدى صادق. الفجوات الأكبر تدل على الأماكن التي تطعم فيها البذور والمياه والأسمدة الأفضل أكبر عدد من الناس. التوقع لا يتفوق كثيرا على افتراض ثبات الإنتاج، والصفحة تقول ذلك بوضوح.
+
+## Credits
+
+Data: Our World in Data, from Mueller et al. (2012), FAO and the World Bank, CC BY 4.0. Code: MIT, Mustafa ElSherif.
