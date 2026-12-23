@@ -18,5 +18,5 @@ def test_countries_missing_an_end_are_left_out():
 
 def test_rank_correlation_ignores_scale():
     a = np.arange(10.0)
-    assert rank_correlation(a, a**3) == 1.0
+    assert np.isclose(rank_correlation(a, a**3), 1.0)
     assert summary([(str(i), float(i), float(-i)) for i in range(30)])["spearman"] == -1.0
