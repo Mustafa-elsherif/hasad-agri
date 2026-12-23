@@ -163,6 +163,7 @@
       rank();
       facts();
       show();
+      window.addEventListener("hashchange", () => { fromAddress(); pick.value = country; show(); });
       const watcher = new ResizeObserver(() => { draw(); fertilizer(); });
       watcher.observe($("chart"));
     })
