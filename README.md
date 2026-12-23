@@ -29,6 +29,7 @@ git clone https://github.com/Mustafa-elsherif/hasad-agri && cd hasad-agri
 pip install .
 hasad show Egypt wheat
 hasad furthest --top 10
+hasad csv Kenya > kenya.csv
 python -m http.server --directory docs 8000     # the explorer
 ```
 
