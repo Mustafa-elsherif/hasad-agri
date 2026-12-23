@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Hasad yield gaps</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="field" aria-hidden="true"><i class="sun"></i><i class="hills"></i><i class="rows"></i></div>
+<main class="stage">
+  <nav class="rail glass" aria-label="Sections">
+    <a href="#country" class="on" aria-label="Country"><svg viewBox="0 0 24 24"><path d="M12 21c-4-5-7-8.5-7-12a7 7 0 0 1 14 0c0 3.5-3 7-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a>
+    <a href="#history" aria-label="History"><svg viewBox="0 0 24 24"><path d="M3 18l5-6 4 3 8-9"/><path d="M3 21h18"/></svg></a>
+    <a href="#furthest" aria-label="Largest gaps"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 7c-3 0-5-2-5-4M12 7c3 0 5-2 5-4M12 12c-3 0-5-2-5-4M12 12c3 0 5-2 5-4M12 17c-3 0-5-2-5-4M12 17c3 0 5-2 5-4"/></svg></a>
+    <a href="#method" aria-label="Method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg></a>
+    <a href="https://github.com/Mustafa-elsherif/hasad-agri" aria-label="Source code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></a>
+  </nav>
+
+  <div class="board">
+    <header class="top glass" id="country">
+      <div>
+        <h1>Hasad <span lang="ar">حصاد</span></h1>
+        <p>How close each country's harvests come to what its climate allows, and where they are heading.</p>
+      </div>
+      <label class="pick"><span>Country</span><select id="country-pick"></select></label>
+    </header>
+
+    <div class="chips glass" id="crops" role="group" aria-label="Crop"></div>
+
+    <section class="figures" aria-label="Key figures">
+      <article class="glass tile"><h2 id="t-year">Latest yield</h2><p class="big" id="t-now">–</p><p class="note">tonnes per hectare</p></article>
+      <article class="glass tile"><h2>Attainable</h2><p class="big" id="t-att">–</p><p class="note">for this climate, with current methods</p></article>
+      <article class="glass tile"><h2>Share reached</h2><p class="big" id="t-share">–</p><div class="meter"><b id="t-meter"></b></div></article>
+      <article class="glass tile"><h2 id="t-fyear">Forecast</h2><p class="big" id="t-fc">–</p><p class="note" id="t-range"></p></article>
+    </section>
+
+    <section id="history" class="glass panel chart-panel">
+      <div class="panel-head"><h2 id="c-title">Yield history</h2><p class="note" id="c-note"></p></div>
+      <svg id="chart" class="chart" role="img" aria-label="Yield history and forecast"></svg>
+      <p class="legend"><span class="k actual"></span>Observed <span class="k att"></span>Attainable <span class="k fc"></span>Forecast, 80% range</p>
+    </section>
+
+    <section id="furthest" class="glass panel rank-panel">
+      <h2>Staples furthest from their potential</h2>
+      <ol id="rank" class="rank"></ol>
+      <p class="note">Wheat, maize and rice, latest year. Select one to open it.</p>
+    </section>
+
+    <section class="glass panel fert-panel">
+      <h2>Fertilizer use</h2>
+      <p class="big" id="f-now">–</p>
+      <p class="note" id="f-note">kg per hectare of arable land</p>
+      <svg id="fert" class="spark" aria-hidden="true"></svg>
+    </section>
+
+    <section id="method" class="glass panel method-panel">
+      <h2>How far to trust this</h2>
+      <ul class="facts" id="facts"></ul>
+    </section>
+  </div>
+</main>
+<footer class="credit">Data: Mueller et al. (2012) attainable yields, FAO observed yields and World Bank fertilizer use, compiled by Our World in Data, CC BY 4.0. Built by Mustafa ElSherif.</footer>
+<script src="app.js"></script>
+</body>
+</html>
