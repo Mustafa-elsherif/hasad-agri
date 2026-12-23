@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from difflib import get_close_matches
@@ -53,8 +54,24 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("crop")
     rank = commands.add_parser("furthest", help="staples furthest from their attainable yield")
     rank.add_argument("--top", type=int, default=10)
+    table = commands.add_parser("csv", help="every yield of one country as CSV")
+    table.add_argument("country")
     args = parser.parse_args(argv)
     data = load(args.data)
+    if args.action == "csv":
+        item = data["countries"].get(args.country)
+        if item is None:
+            print(f"hasad: no country {args.country!r}", file=sys.stderr)
+            return 1
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(["crop", "year", "tonnes_per_ha", "attainable", "at_or_above_attainable"])
+        for crop, e in sorted(item["crops"].items()):
+            for i, value in enumerate(e["tonnes"]):
+                if value is not None:
+                    writer.writerow(
+                        [crop, e["first"] + i, value, e["attainable"], i in e["capped"]]
+                    )
+        return 0
     if args.action == "furthest":
         for r in data["furthest"][: max(args.top, 1)]:
             print(f"{r['reached']:>5.0%}  {r['country']}, {r['crop']}")
