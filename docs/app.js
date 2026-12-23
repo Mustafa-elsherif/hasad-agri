@@ -16,6 +16,7 @@
       const b = el("button", c);
       b.type = "button";
       b.setAttribute("aria-pressed", String(c === crop));
+      b.setAttribute("aria-label", c + " yields in " + country);
       b.addEventListener("click", () => { crop = c; show(); });
       return b;
     }));
