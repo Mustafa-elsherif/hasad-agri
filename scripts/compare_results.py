@@ -8,8 +8,6 @@ from __future__ import annotations
 
 import json
 import pathlib
-import shutil
-import subprocess
 import sys
 
 TOLERANCE = 0.01  # absolute, on errors in tonnes and on shares
@@ -38,13 +36,11 @@ def walk(a, b, path=""):
         yield f"{path}: {a!r} != {b!r}"
 
 
-def main() -> int:
-    git = shutil.which("git")
-    if git is None:
-        print("git is needed to read the committed results")
+def main(argv: list[str]) -> int:
+    if len(argv) != 2:
+        print("usage: compare_results.py COMMITTED.json FRESH.json")
         return 2
-    committed = json.loads(subprocess.check_output([git, "show", "HEAD:docs/results.json"]))
-    fresh = json.loads(pathlib.Path("docs/results.json").read_text(encoding="utf-8"))
+    committed, fresh = (json.loads(pathlib.Path(a).read_text(encoding="utf-8")) for a in argv)
     problems = list(walk(committed, fresh))
     for p in problems:
         print(p)
@@ -53,4 +49,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
