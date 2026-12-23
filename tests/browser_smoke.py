@@ -21,6 +21,9 @@ def exercise(page, port, width, shot=None):
     page.locator("#rank button").first.click()
     assert page.locator("#chart path.fan").count() == 1
     assert page.locator("#facts li").count() == 3
+    page.goto(f"http://127.0.0.1:{port}/#Kenya/maize", wait_until="networkidle")
+    page.wait_for_function("document.querySelector('#c-title').textContent.includes('Kenya')")
+    assert "Maize in Kenya" in page.inner_text("#c-title")
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     if shot:
         page.select_option("#country-pick", "India")
