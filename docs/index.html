@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Hasad yield gaps</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="field" aria-hidden="true"><i class="sun"></i><i class="hills"></i><i class="rows"></i></div>
+<div class="field" aria-hidden="true"></div>
 <main class="stage">
   <nav class="rail glass" aria-label="Sections">
     <a href="#country" class="on" aria-label="Country"><svg viewBox="0 0 24 24"><path d="M12 21c-4-5-7-8.5-7-12a7 7 0 0 1 14 0c0 3.5-3 7-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a>
@@ -22,10 +22,14 @@
 
   <div class="board">
     <header class="top glass" id="country">
-      <div>
+      <div class="title">
         <h1>Hasad <span lang="ar">حصاد</span></h1>
         <p>How close each country's harvests come to what its climate allows, and where they are heading.</p>
       </div>
+      <figure class="shot">
+        <img src="photos/harvest.webp" alt="Two women in Egypt lift a great sheaf of cut wheat against a blue sky" width="1280" height="853">
+        <figcaption>Wheat harvest in Egypt. Doaa Adel, CC BY-SA 4.0</figcaption>
+      </figure>
       <label class="pick"><span>Country</span><select id="country-pick"></select></label>
     </header>
 
@@ -71,7 +75,7 @@
     </section>
   </div>
 </main>
-<footer class="credit">Data: Mueller et al. (2012) attainable yields, FAO observed yields and World Bank fertilizer use, compiled by Our World in Data, CC BY 4.0. Built by Mustafa ElSherif.</footer>
+<footer class="credit">Data: Mueller et al. (2012) attainable yields, FAO observed yields and World Bank fertilizer use, compiled by Our World in Data, CC BY 4.0. Photograph: wheat harvest in Egypt by Doaa Adel, CC BY-SA 4.0, Wikimedia Commons. Type: Fraunces and Karla, SIL Open Font License. Built by Mustafa ElSherif.</footer>
 <script src="app.js"></script>
 </body>
 </html>
