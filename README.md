@@ -8,7 +8,13 @@ Forecasts crop yields by country and shows where the gap to attainable yields is
 
 For 17 crops in 136 countries, Hasad shows how much each harvest yields per hectare, how close that is to what the climate allows with current methods, and where it may be in five years. The largest gaps point to where better seed, water and fertilizer would feed the most people.
 
-![The explorer: rice in India, with its attainable yield and a five-year forecast range](docs/screen.png)
+[**Open the explorer**](https://mustafa-elsherif.github.io/hasad-agri/) · [Evaluation](docs/evaluation.md) · [Model card](docs/model_card.md)
+
+![The explorer over an Egyptian wheat harvest: rice in India, with its attainable yield and a five-year forecast range](docs/images/explorer.webp)
+
+*Hasad* (حصاد) is Arabic for harvest. The explorer is glass laid over a real one: two women in Egypt lifting a sheaf of cut wheat, sharp in the header and out of focus behind every panel. Headings and figures are set in Fraunces, a soft old-style serif, with Karla for the text.
+
+<p align="center"><img src="docs/images/phone.webp" width="300" alt="The explorer on a phone"></p>
 
 ## Results
 
@@ -58,4 +64,4 @@ See [architecture](docs/architecture.md), [data](docs/DATA.md) and the [model ca
 
 ## Credits
 
-Data: Our World in Data, from Mueller et al. (2012), FAO and the World Bank, CC BY 4.0. Code: MIT, Mustafa ElSherif.
+Data: Our World in Data, from Mueller et al. (2012), FAO and the World Bank, CC BY 4.0. Photograph: wheat harvest in Egypt by Doaa Adel, CC BY-SA 4.0. Typefaces: Fraunces and Karla, SIL Open Font License. See [CREDITS.md](CREDITS.md). Code: MIT, Mustafa ElSherif.
