@@ -18,6 +18,8 @@ For 17 crops in 136 countries, Hasad shows how much each harvest yields per hect
 
 ## Results
 
+![Five years ahead, against assuming no change. Mean error in tonnes per hectare, over 5,013 forecasts. Shorter is better.](docs/diagrams/results.webp)
+
 | | |
 |---|---|
 | Rebuilt yields against FAO's published wheat yields | correlation 0.996 on 4,596 country-years |
@@ -48,6 +50,8 @@ python scripts/export.py        # forecasts and the page's data
 ```
 
 ## How it works
+
+![How it works. Yield gaps: Published gaps for 17 crops, checked by hash. Yields rebuilt: They match FAO wheat yields with a correlation of 0.996. Five-year examples: Only what was known at the time. Trees and a range: 81% of real yields fall inside it. Years to potential: How long until 80% of what the climate allows.](docs/diagrams/how-it-works.webp)
 
 | Step | File |
 |---|---|
